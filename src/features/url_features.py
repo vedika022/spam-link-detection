@@ -1,0 +1,137 @@
+import re
+import ipaddress
+
+from urllib.parse import urlparse
+from tld import get_tld
+
+
+# ------------------------------------------------
+# 1. URL LENGTH
+# ------------------------------------------------
+
+def url_length(url):
+    return len(str(url))
+
+
+# ------------------------------------------------
+# 2. DOMAIN EXTRACTION
+# ------------------------------------------------
+
+def process_tld(url):
+
+    try:
+        res = get_tld(
+            url,
+            as_object=True,
+            fail_silently=False,
+            fix_protocol=True
+        )
+
+        return res.parsed_url.netloc
+
+    except Exception:
+        return None
+
+
+# ------------------------------------------------
+# 3. SPECIAL CHARACTER COUNTS
+# ------------------------------------------------
+
+def special_char_count(url):
+
+    features = [
+        '@', '?', '-', '=', '.',
+        '#', '%', '+', '$', '!',
+        '*', ',', '//'
+    ]
+
+    return {
+        char: url.count(char)
+        for char in features
+    }
+
+
+# ------------------------------------------------
+# 4. DIGIT COUNT
+# ------------------------------------------------
+
+def digit_count(url):
+
+    return sum(char.isdigit() for char in url)
+
+
+# ------------------------------------------------
+# 5. LETTER COUNT
+# ------------------------------------------------
+
+def letter_count(url):
+
+    return sum(char.isalpha() for char in url)
+
+
+# ------------------------------------------------
+# 6. HTTPS CHECK
+# ------------------------------------------------
+
+def http_secure(url):
+
+    parsed = urlparse(url)
+
+    return int(parsed.scheme.lower() == 'https')
+
+
+# ------------------------------------------------
+# 7. URL SHORTENING SERVICE CHECK
+# ------------------------------------------------
+
+SHORTENING_SERVICES = {
+    'bit.ly',
+    'goo.gl',
+    'shorte.st',
+    'x.co',
+    'ow.ly',
+    't.co',
+    'tinyurl.com',
+    'is.gd',
+    'buff.ly',
+    'rebrand.ly',
+    'cutt.ly',
+    'lnkd.in',
+    'v.gd'
+}
+
+
+def shortening_service(url):
+
+    hostname = urlparse(url).hostname
+
+    if not hostname:
+        return 0
+
+    hostname = hostname.lower()
+
+    return int(
+        any(
+            hostname == service or hostname.endswith('.' + service)
+            for service in SHORTENING_SERVICES
+        )
+    )
+
+
+# ------------------------------------------------
+# 8. IP ADDRESS CHECK
+# ------------------------------------------------
+
+def having_ip_address(url):
+
+    hostname = urlparse(url).hostname
+
+    if not hostname:
+        return 0
+
+    try:
+        ipaddress.ip_address(hostname)
+        return 1
+
+    except ValueError:
+        return 0
