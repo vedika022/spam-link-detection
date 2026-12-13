@@ -1,12 +1,53 @@
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-def plot_feature_distribution(data, feature):
-    plt.figure(figsize=(8, 5))
-    sns.countplot(x=feature, data=data)
+
+
+
+def plot_numerical_distribution(data, feature):
+
+    plt.figure(figsize=(10, 5))
+
+    sns.histplot(data=data, x=feature, bins=30, kde=True)
+
     plt.title(f'Distribution of {feature}')
+    plt.xlabel(feature)
+    plt.ylabel('Frequency')
+
     plt.tight_layout()
     plt.show()
+
+
+def plot_categorical_distribution(data, feature):
+
+    plt.figure(figsize=(8, 5))
+
+    sns.countplot(data=data, x=feature)
+
+    plt.title(f'Distribution of {feature}')
+    plt.xlabel(feature)
+    plt.ylabel('Count')
+
+    plt.tight_layout()
+    plt.show()
+
+
+def plot_domain_distribution(data, feature='domain'):
+
+    top_domains = data[feature].value_counts().head(15)
+
+    plt.figure(figsize=(10, 6))
+
+    sns.barplot(x=top_domains.values, y=top_domains.index)
+
+    plt.title('Top 15 Most Frequent Domains')
+    plt.xlabel('Count')
+    plt.ylabel('Domain')
+
+    plt.tight_layout()
+    plt.show()
+
+
 
 def plot_correlation(data):
 

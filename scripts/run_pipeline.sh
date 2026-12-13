@@ -17,7 +17,7 @@ from tqdm import tqdm
 
 from src.preprocessing.clean_data import clean_data
 from src.features.feature_extraction import extract_features
-from src.visualisation.eda import (plot_feature_distribution,plot_correlation,plot_class_distribution)
+from src.visualisation.eda import (plot_numerical_distribution,plot_domain_distribution,plot_categorical_distribution,plot_correlation,plot_class_distribution)
 from src.train.train import train_models, save_models
 from src.evaluate.evaluate import evaluate_models
 from src.split.split import split_data
@@ -55,10 +55,23 @@ progress.update(1)
 
 # Exploratory Data Analysis
 progress.set_description("[4/9] Generating EDA plots")
-cols = ['type', 'Category']
-for feature in cols:
-    plot_feature_distribution(data, feature)
-plot_correlation(data)
+numerical_features = ['url_len', 'digits', 'letters']
+
+categorical_features = [
+    'https', 'Shortining_Service', 'abnormal_url',
+    '@', '?', '-', '=', '.', '#', '%', '+',
+    '$', '!', '*', ',', '//', 'Category'
+]
+
+for feature in numerical_features:
+    plot_numerical_distribution(features, feature)
+
+for feature in categorical_features:
+    plot_categorical_distribution(features, feature)
+
+plot_domain_distribution(features)
+
+plot_correlation(features)
 plot_class_distribution(data)
 progress.update(1)
 

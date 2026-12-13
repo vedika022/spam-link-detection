@@ -33,6 +33,6 @@ def save_models(trained_models):
         unit="model"
     ):
 
-        filename = name.lower().replace(" ", "_") + ".joblib"
+        filename = name.lower().replace(" ", "_") + "02" + ".joblib"
 
         joblib.dump(model, path / filename)
