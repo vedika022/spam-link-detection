@@ -90,7 +90,7 @@ progress.update(1)
 
 # Save models
 progress.set_description("[7/9] Saving models")
-save_models(trained_models)
+save_models(trained_models, X_val, y_val)
 progress.update(1)
 
 # Evaluate models
