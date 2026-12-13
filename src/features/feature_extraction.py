@@ -8,6 +8,7 @@ from src.features.url_features import (
     letter_count,
     http_secure,
     shortening_service,
+    abnormal_url,
     having_ip_address
 )
 
@@ -38,6 +39,8 @@ def extract_features(data):
         having_ip_address
     )
 
+    features['abnormal_url'] =  urls.apply(abnormal_url)
+
     # Special character features
     special_features = urls.apply(special_char_count)
 
@@ -57,19 +60,3 @@ def extract_features(data):
     return features
 
 
-# TRIAL :)
-
-# from src.preprocessing.clean_data import clean_data
-# # from features.feature_extraction import extract_features
-# # from src.visualisation.eda import plot_feature_distribution,plot_correlation,plot_class_distribution)
-# from pathlib import Path
-# import pandas as pd
-
-# csv_path = Path(__file__).resolve().parents[2] / "data" / "raw" / "malicious_phish.csv"
-# df = pd.read_csv(csv_path)
-
-# # data cleaning
-# data = clean_data(df)
-# features = extract_features(data)
-
-# print(features.head())
