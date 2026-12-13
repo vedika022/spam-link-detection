@@ -55,3 +55,21 @@ def extract_features(data):
     features['Category'] = data['Category']
 
     return features
+
+
+# TRIAL :)
+
+# from src.preprocessing.clean_data import clean_data
+# # from features.feature_extraction import extract_features
+# # from src.visualisation.eda import plot_feature_distribution,plot_correlation,plot_class_distribution)
+# from pathlib import Path
+# import pandas as pd
+
+# csv_path = Path(__file__).resolve().parents[2] / "data" / "raw" / "malicious_phish.csv"
+# df = pd.read_csv(csv_path)
+
+# # data cleaning
+# data = clean_data(df)
+# features = extract_features(data)
+
+# print(features.head())
