@@ -27,11 +27,11 @@ def clean_data(data):
     invalid_count = int((~valid_urls).sum())
 
     if invalid_count:
-        warnings.warn(
-            f"Removing {invalid_count} malformed URLs",
-            RuntimeWarning,
-            stacklevel=2,
-        )
+        # warnings.warn(
+        #     f"Removing {invalid_count} malformed URLs",
+        #     RuntimeWarning,
+        #     stacklevel=2,
+        # )
         data = data.loc[valid_urls].copy()
 
     # Remove www. only when it is a hostname prefix
