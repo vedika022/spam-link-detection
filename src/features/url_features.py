@@ -4,6 +4,14 @@ import ipaddress
 from urllib.parse import urlparse
 from tld import get_tld
 
+def parse_url(url):
+
+    url = str(url).strip()
+
+    if not re.match(r'^[a-zA-Z][a-zA-Z0-9+.-]*://', url):
+        url = 'http://' + url
+
+    return urlparse(url)
 
 # ------------------------------------------------
 # 1. URL LENGTH
@@ -75,7 +83,7 @@ def letter_count(url):
 
 def http_secure(url):
 
-    parsed = urlparse(url)
+    parsed = parse_url(url)
 
     return int(parsed.scheme.lower() == 'https')
 
@@ -103,7 +111,7 @@ SHORTENING_SERVICES = {
 
 def shortening_service(url):
 
-    hostname = urlparse(url).hostname
+    hostname = parse_url(url).hostname
 
     if not hostname:
         return 0
@@ -124,7 +132,7 @@ def shortening_service(url):
 
 def having_ip_address(url):
 
-    hostname = urlparse(url).hostname
+    hostname = parse_url(url).hostname
 
     if not hostname:
         return 0
