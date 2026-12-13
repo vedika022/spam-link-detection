@@ -1,20 +1,12 @@
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-
 def plot_feature_distribution(data, feature):
-
     plt.figure(figsize=(8, 5))
-
-    sns.countplot(
-        x=feature,
-        data=data
-    )
-
+    sns.countplot(x=feature, data=data)
     plt.title(f'Distribution of {feature}')
     plt.tight_layout()
     plt.show()
-
 
 def plot_correlation(data):
 
