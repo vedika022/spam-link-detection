@@ -11,11 +11,25 @@ from src.features.url_features import (
     abnormal_url,
     having_ip_address
 )
+from src.features.domain_features import extract_domain_features
+from pathlib import Path
 
 
 def extract_features(data):
 
-    urls = data['url']
+    path = (
+        Path(__file__).resolve().parents[2]
+        / 'data'
+        / 'processed'
+        / 'new.csv')
+    
+    if path.exists() :
+       return pd.read_csv(path)
+
+    if 'url' not in data.columns:
+        raise ValueError("Input data must contain a 'url' column")
+
+    urls = data['url'].fillna('').astype(str)
 
     features = pd.DataFrame(index=data.index)
 
@@ -54,9 +68,33 @@ def extract_features(data):
         axis=1
     )
 
-    # Target variable
-    features['Category'] = data['Category']
+    # Domain features
+    domain_features = extract_domain_features(
+        features[['domain']].copy()
+    )
 
-    return features
+    merged_df = pd.concat(
+        [features, domain_features.drop(columns=['domain'])],
+        axis=1
+    )
+
+    # Target variable
+    if 'Category' in data.columns:
+        merged_df['Category'] = data['Category'].values
+    elif 'type' in data.columns:
+        label_mapping = {
+            'benign': 0,
+            'defacement': 1,
+            'phishing': 2,
+            'malware': 3
+        }
+        merged_df['Category'] = (
+            data['type'].astype(str).str.lower().map(label_mapping)
+        )
+
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    merged_df.to_csv(path, index=False)
+    return merged_df
 
 

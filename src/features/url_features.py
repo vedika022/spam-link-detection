@@ -2,7 +2,6 @@ import re
 import ipaddress
 
 from urllib.parse import urlparse
-from tld import get_tld
 
 def parse_url(url):
 
@@ -26,19 +25,12 @@ def url_length(url):
 # ------------------------------------------------
 
 def process_tld(url):
+    hostname = parse_url(url).hostname
 
-    try:
-        res = get_tld(
-            url,
-            as_object=True,
-            fail_silently=False,
-            fix_protocol=True
-        )
-
-        return res.parsed_url.netloc
-
-    except Exception:
+    if not hostname:
         return None
+
+    return hostname.lower().rstrip('.')
 
 
 # ------------------------------------------------
@@ -147,16 +139,13 @@ def abnormal_url(url):
 # IP check
 
 def having_ip_address(url):
-    match = re.search(
-        '(([01]?\\d\\d?|2[0-4]\\d|25[0-5])\\.([01]?\\d\\d?|2[0-4]\\d|25[0-5])\\.([01]?\\d\\d?|2[0-4]\\d|25[0-5])\\.'
-        '([01]?\\d\\d?|2[0-4]\\d|25[0-5])\\/)|'  # IPv4
-        '(([01]?\\d\\d?|2[0-4]\\d|25[0-5])\\.([01]?\\d\\d?|2[0-4]\\d|25[0-5])\\.([01]?\\d\\d?|2[0-4]\\d|25[0-5])\\.'
-        '([01]?\\d\\d?|2[0-4]\\d|25[0-5])\\/)|'  # IPv4 with port
-        '((0x[0-9a-fA-F]{1,2})\\.(0x[0-9a-fA-F]{1,2})\\.(0x[0-9a-fA-F]{1,2})\\.(0x[0-9a-fA-F]{1,2})\\/)' # IPv4 in hexadecimal
-        '(?:[a-fA-F0-9]{1,4}:){7}[a-fA-F0-9]{1,4}|'
-        '([0-9]+(?:\.[0-9]+){3}:[0-9]+)|'
-        '((?:(?:\d|[01]?\d\d|2[0-4]\d|25[0-5])\.){3}(?:25[0-5]|2[0-4]\d|[01]?\d\d|\d)(?:\/\d{1,2})?)', url)  # Ipv6
-    if match:
+    hostname = parse_url(url).hostname
+
+    if not hostname:
+        return 0
+
+    try:
+        ipaddress.ip_address(hostname)
         return 1
-    else:
+    except ValueError:
         return 0
