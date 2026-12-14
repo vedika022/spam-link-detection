@@ -10,7 +10,7 @@ def main():
         return
     
     kagglehub.dataset_download("sid321axn/malicious-urls-dataset",output_dir=output_path)
-    print("Dataset downloaded successfully !")
+    print(" \n Dataset downloaded successfully !")
     return
 
 # if __name__ == main :

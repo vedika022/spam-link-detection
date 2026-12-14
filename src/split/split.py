@@ -21,10 +21,10 @@ def split_data(X, y, random_state=42):
         stratify=y_temp
     )
 
-    print("Dataset splitting completed!")
-    print("-----------------------------")
-    print(f"Training samples:   {len(X_train)} ({len(X_train)/len(X)*100:.1f}%)")
-    print(f"Validation samples: {len(X_val)} ({len(X_val)/len(X)*100:.1f}%)")
-    print(f"Testing samples:    {len(X_test)} ({len(X_test)/len(X)*100:.1f}%)")
+    # print("Dataset splitting completed!")
+    # print("-----------------------------")
+    # print(f"Training samples:   {len(X_train)} ({len(X_train)/len(X)*100:.1f}%)")
+    # print(f"Validation samples: {len(X_val)} ({len(X_val)/len(X)*100:.1f}%)")
+    # print(f"Testing samples:    {len(X_test)} ({len(X_test)/len(X)*100:.1f}%)")
 
     return X_train, X_val, X_test, y_train, y_val, y_test
