@@ -81,7 +81,7 @@ progress.update(1)
 
 # Data Splitting 
 progress.set_description("[4/7] Splitting data")
-X = features.drop(columns=["Category", "domain"]).copy()
+X = features.drop(columns=["Category"]).copy()
 y = features["Category"].astype("int64")
 
 X_train, X_val, X_test, y_train, y_val, y_test = split_data(X, y, random_state=42)

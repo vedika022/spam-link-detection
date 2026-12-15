@@ -2,7 +2,7 @@
 import matplotlib.pyplot as plt
 import seaborn as sns
 import numpy as np
-from model.baseline_model import model_name
+from src.model.baseline_model import model_name
 
 from sklearn.metrics import (
     accuracy_score,
