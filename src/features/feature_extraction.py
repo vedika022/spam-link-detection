@@ -15,16 +15,18 @@ from src.features.domain_features import extract_domain_features
 from pathlib import Path
 
 
-def extract_features(data):
+def extract_features(data, output_path=None):
 
-    path = (
+    
+    path = Path(output_path) if output_path is not None else (
         Path(__file__).resolve().parents[2]
         / 'data'
         / 'processed'
-        / 'new.csv')
-    
+        / 'new.csv'
+    )
+
     if path.exists() :
-       return pd.read_csv(path)
+        return pd.read_csv(path)
 
     if 'url' not in data.columns:
         raise ValueError("Input data must contain a 'url' column")
@@ -32,6 +34,7 @@ def extract_features(data):
     urls = data['url'].fillna('').astype(str)
 
     features = pd.DataFrame(index=data.index)
+    features['url'] = urls
 
     # Basic URL features
     features['url_len'] = urls.apply(url_length)
